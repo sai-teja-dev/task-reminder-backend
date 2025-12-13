@@ -18,15 +18,17 @@ public class ScheduleController {
     }
 
     @PostMapping("/set/{taskId}")
-    public ResponseEntity<String> setSchedule(@PathVariable Long taskId){
+    public ResponseEntity<String> setSchedule(@PathVariable("taskId") Long taskId){
         Task t = taskRepository.findById(taskId).orElse(null);
         if (t == null) return ResponseEntity.notFound().build();
         schedulerService.scheduleReminderForTask(t);
         return ResponseEntity.ok("Scheduled (or rescheduled) reminder for task " + taskId);
     }
 
+    
+    
     @GetMapping("/reminders/{taskId}")
-    public ResponseEntity<String> getReminderStatus(@PathVariable Long taskId) {
+    public ResponseEntity<String> getReminderStatus(@PathVariable("taskId") Long taskId) {
         // For simplicity, we return whether task is scheduled via DB checks or scheduled map
         Task t = taskRepository.findById(taskId).orElse(null);
         if (t == null) return ResponseEntity.notFound().build();

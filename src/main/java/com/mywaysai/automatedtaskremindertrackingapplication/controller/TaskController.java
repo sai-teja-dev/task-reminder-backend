@@ -26,17 +26,18 @@ public class TaskController {
         Task saved = service.addTask(t);
         return ResponseEntity.ok(saved);
     }
+    //list
 
     @GetMapping("/list")
     public ResponseEntity<List<Task>> list() {
         return ResponseEntity.ok(service.listAll());
     }
-
+//
     @GetMapping("/{id}")
-    public ResponseEntity<Task> get(@PathVariable Long id) {
+    public ResponseEntity<Task> get(@PathVariable("id") Long id) {
         return service.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
-
+//
     @PutMapping("/update")
     public ResponseEntity<Task> update(@RequestBody Task task) {
         Task updated = service.updateTask(task);
@@ -44,13 +45,13 @@ public class TaskController {
     }
 
     @PutMapping("/complete/{id}")
-    public ResponseEntity<Task> complete(@PathVariable Long id) {
+    public ResponseEntity<Task> complete(@PathVariable("id") Long id) {
         Task t = service.markCompleted(id);
         return ResponseEntity.ok(t);
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

@@ -54,9 +54,12 @@ public class MailConfig {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
         mailSender.setHost("smtp.gmail.com");
         mailSender.setPort(587);
-        mailSender.setUsername("madhuritakekar1@gmail.com");
-        mailSender.setPassword("add password"); //
-
+        mailSender.setUsername("madhuriitprojects@gmail.com");
+        
+        
+        //mailSender.setPassword("yycixbhcgswijhal"); //
+        //mailSender.setPassword("nejkrnkeamnjiged");//rlfu gixj bsve nmjx
+        mailSender.setPassword("rlfugixjbsvenmjx");
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");
         props.put("mail.smtp.auth", "true");
@@ -64,7 +67,7 @@ public class MailConfig {
         props.put("mail.debug", "true");
         props.put("mail.smtp.ssl.trust", "smtp.gmail.com");
         props.put("mail.smtp.connectiontimeout", "5000");
-        props.put("mail.smtp.timeout", "5000");
+        props.put("mail.smtp.timeout", "9000");
 
         return mailSender;
     }
