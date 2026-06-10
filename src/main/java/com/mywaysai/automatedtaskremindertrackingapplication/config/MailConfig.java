@@ -50,15 +50,12 @@ public class MailConfig {
 
     @Bean
     @Primary
-    public JavaMailSender javaMailSender() {
+    public JavaMailSender javaMailSender(){
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
         mailSender.setHost("smtp.gmail.com");
         mailSender.setPort(587);
         mailSender.setUsername("saitejamakam@gmail.com");
-        
-        
-
-        mailSender.setPassword("abcd efgh hijk lmno");
+        mailSender.setPassword("arck qqve wgzz yast");
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");
         props.put("mail.smtp.auth", "true");
