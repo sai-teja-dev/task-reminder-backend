@@ -13,7 +13,9 @@ public class CorsConfig {
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
-        config.addAllowedOrigin("https://remindme-one-chi.vercel.app/");
+        config.addAllowedOrigin("https://remindme-one-chi.vercel.app");
+
+
 //        https://remindme-one-chi.vercel.app
         config.addAllowedHeader("*");
         config.addAllowedMethod("*"); // GET, POST, PUT, DELETE, OPTIONS
