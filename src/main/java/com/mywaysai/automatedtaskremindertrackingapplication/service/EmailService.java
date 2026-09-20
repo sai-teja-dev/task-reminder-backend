@@ -23,7 +23,7 @@ public class EmailService {
         try {
 
             CreateEmailOptions params = CreateEmailOptions.builder()
-                    .from("Task Reminder <onboarding@resend.dev>")
+                    .from("AlertMe <reminder@alertme.online>")
                     .to(to)
                     .subject(subject)
                     .text(body)
