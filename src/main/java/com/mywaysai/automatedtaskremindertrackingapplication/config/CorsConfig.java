@@ -12,15 +12,22 @@ public class CorsConfig {
     @Bean
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowCredentials(true);
-        config.addAllowedOrigin("https://alert-me-frontend-six.vercel.app/");
-        config.addAllowedHeader("*");
-        config.addAllowedMethod("*"); // GET, POST, PUT, DELETE, OPTIONS
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        config.setAllowCredentials(true);
+
+        config.addAllowedOrigin("http://localhost:5173");
+        config.addAllowedOrigin("https://alert-me-frontend-six.vercel.app");
+        config.addAllowedOrigin("https://alertme.online");
+        config.addAllowedOrigin("https://www.alertme.online");
+
+        config.addAllowedHeader("*");
+        config.addAllowedMethod("*");
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/**", config);
 
         return new CorsFilter(source);
     }
 }
-
