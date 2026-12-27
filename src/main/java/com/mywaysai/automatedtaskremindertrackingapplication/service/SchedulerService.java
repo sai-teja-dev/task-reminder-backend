@@ -34,9 +34,8 @@ public class SchedulerService {
 
     @PostConstruct
     public void init() {
-        // on startup schedule reminders for pending tasks in DB
-        taskRepository.findAll().stream()
-            .filter(t -> !t.isCompleted() && t.getDueDate() != null)
+        // on startup schedule the reminders that have not been sent yet
+        taskRepository.findByCompletedFalseAndDueDateNotNullAndReminderSentAtIsNull()
             .forEach(this::scheduleReminderForTask);
     }
 
@@ -44,7 +43,7 @@ public class SchedulerService {
         // cancel existing
         cancelReminderForTask(task.getId());
 
-        if (task.isCompleted() || task.getDueDate() == null) return;
+        if (task.isCompleted() || task.getDueDate() == null || task.getReminderSentAt() != null) return;
 
         LocalDateTime reminderTime = task.getDueDate().minusMinutes(task.getReminderMinutesBefore());
         long delayMillis = Duration.between(LocalDateTime.now(), reminderTime).toMillis();
@@ -65,21 +64,21 @@ public class SchedulerService {
     }
 
     private void sendReminder(Task task) {
-        // final check: if completed, do not send
+        // final check: if completed or already sent, do not send
         Task fresh = taskRepository.findById(task.getId()).orElse(null);
-        if (fresh == null || fresh.isCompleted()) return;
+        if (fresh == null || fresh.isCompleted() || fresh.getReminderSentAt() != null) return;
         String to = fresh.getReminderEmail();
         String subject = "Reminder: " + fresh.getTitle();
         String body = "Task due at: " + fresh.getDueDate() + "\n\n" + (fresh.getDescription() == null ? "" : fresh.getDescription());
         if (to != null && !to.isBlank()) {
-            emailService.sendSimpleMail(to, subject, body);
+            // if sending fails, it is tried again at the next start
+            if (emailService.sendSimpleMail(to, subject, body)) {
+                taskRepository.markReminderSent(fresh.getId(), fresh.getDueDate(),
+                        fresh.getReminderMinutesBefore(), LocalDateTime.now());
+            }
         } else {
             // Optionally log or send to admin if no email provided
             System.out.println("No reminder email for task: " + fresh.getId());
         }
     }
-    public void sendInstantEmail(String to, String subject, String body) {
-        emailService.sendSimpleMail(to, subject, body);
-    }
-
 }

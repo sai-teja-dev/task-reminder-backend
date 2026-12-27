@@ -1,37 +1,29 @@
 package com.mywaysai.automatedtaskremindertrackingapplication.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
 import com.mywaysai.automatedtaskremindertrackingapplication.entity.Task;
-import com.mywaysai.automatedtaskremindertrackingapplication.repository.TaskRepository;
-import com.mywaysai.automatedtaskremindertrackingapplication.service.SchedulerService;
+import com.mywaysai.automatedtaskremindertrackingapplication.security.CurrentUser;
+import com.mywaysai.automatedtaskremindertrackingapplication.service.TaskService;
 
 @RestController
 @RequestMapping("/schedule")
 public class ScheduleController {
-    private final SchedulerService schedulerService;
-    private final TaskRepository taskRepository;
+    private final TaskService taskService;
 
-    public ScheduleController(SchedulerService schedulerService, TaskRepository taskRepository){
-        this.schedulerService = schedulerService;
-        this.taskRepository = taskRepository;
-    }
+    public ScheduleController(TaskService taskService) { this.taskService = taskService; }
 
     @PostMapping("/set/{taskId}")
-    public ResponseEntity<String> setSchedule(@PathVariable("taskId") Long taskId){
-        Task t = taskRepository.findById(taskId).orElse(null);
-        if (t == null) return ResponseEntity.notFound().build();
-        schedulerService.scheduleReminderForTask(t);
+    public ResponseEntity<String> setSchedule(@AuthenticationPrincipal CurrentUser user, @PathVariable("taskId") Long taskId) {
+        taskService.scheduleReminder(CurrentUser.idOf(user), taskId);
         return ResponseEntity.ok("Scheduled (or rescheduled) reminder for task " + taskId);
     }
 
-    
-    
     @GetMapping("/reminders/{taskId}")
-    public ResponseEntity<String> getReminderStatus(@PathVariable("taskId") Long taskId) {
-        // For simplicity, we return whether task is scheduled via DB checks or scheduled map
-        Task t = taskRepository.findById(taskId).orElse(null);
-        if (t == null) return ResponseEntity.notFound().build();
+    public ResponseEntity<String> getReminderStatus(@AuthenticationPrincipal CurrentUser user, @PathVariable("taskId") Long taskId) {
+        Task t = taskService.get(CurrentUser.idOf(user), taskId);
         return ResponseEntity.ok("Task due: " + t.getDueDate() + ", completed: " + t.isCompleted());
     }
 }
