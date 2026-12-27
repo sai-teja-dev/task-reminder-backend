@@ -164,6 +164,8 @@ class AccountTest extends ApiTest {
         String code = code(1);
         reset(code, "short").andExpect(status().isBadRequest()).andExpect(jsonPath("$.message", containsString("at least")));
         reset(code, NEW_PASSWORD).andExpect(status().isNoContent());
+        // Sent in the background; without waiting, it could be counted in the next test.
+        verify(emails, timeout(5000)).sendSimpleMail(eq(EMAIL), contains("password was changed"), any());
     }
 
     @Test

@@ -45,6 +45,13 @@ class TaskOwnershipTest extends ApiTest {
         send(get("/tasks/list"), alice, null).andExpect(jsonPath("$", hasSize(0)));
     }
 
+    @Test
+    void healthIsPublicAndTasksAreNot() throws Exception {
+        send(get("/health"), null, null).andExpect(status().isOk()).andExpect(content().string("ok"));
+        send(head("/health"), null, null).andExpect(status().isOk());
+        send(get("/tasks/list"), null, null).andExpect(status().isUnauthorized());
+    }
+
     List<Supplier<MockHttpServletRequestBuilder>> requestsForAliceTask() {
         return List.of(
                 () -> get("/tasks/" + aliceTask),

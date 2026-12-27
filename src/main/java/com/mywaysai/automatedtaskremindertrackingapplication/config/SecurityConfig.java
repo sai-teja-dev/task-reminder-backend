@@ -46,6 +46,7 @@ public class SecurityConfig {
                 a.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll();
                 a.requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login", "/auth/logout",
                         "/auth/forgot-password", "/auth/reset-password").permitAll();
+                a.requestMatchers("/health").permitAll();
                 // Disabled by default (SWAGGER_ENABLED); these paths then return 404.
                 a.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll();
                 if (!ownershipEnforced) {
