@@ -2,9 +2,11 @@ package com.mywaysai.automatedtaskremindertrackingapplication;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-@SpringBootApplication
+// Accounts are handled by AccountService, so Spring's generated default user is not wanted.
+@SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 @EnableScheduling
 public class AutomatedTaskReminderTrackingApplication {
 

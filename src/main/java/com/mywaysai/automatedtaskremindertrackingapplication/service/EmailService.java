@@ -19,7 +19,8 @@ public class EmailService {
         this.resend = new Resend(apiKey);
     }
 
-    public void sendSimpleMail(String to, String subject, String body) {
+    /** Returns whether Resend accepted the email. */
+    public boolean sendSimpleMail(String to, String subject, String body) {
         try {
 
             CreateEmailOptions params = CreateEmailOptions.builder()
@@ -34,11 +35,13 @@ public class EmailService {
             System.out.println(
                     "Email sent successfully. Resend ID: " + response.getId()
             );
+            return true;
 
         } catch (Exception e) {
 
             System.err.println("Failed to send email through Resend:");
             e.printStackTrace();
+            return false;
         }
     }
 }

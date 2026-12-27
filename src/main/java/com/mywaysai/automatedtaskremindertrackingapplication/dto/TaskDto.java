@@ -2,6 +2,8 @@ package com.mywaysai.automatedtaskremindertrackingapplication.dto;
 
 
 
+import com.mywaysai.automatedtaskremindertrackingapplication.entity.Task;
+
 import java.time.LocalDateTime;
 
 public class TaskDto {
@@ -14,6 +16,20 @@ public class TaskDto {
     public String reminderEmail;
     public Integer reminderMinutesBefore;
     public Integer visits;
+
+    public static TaskDto from(Task t) {
+        TaskDto d = new TaskDto();
+        d.id = t.getId();
+        d.title = t.getTitle();
+        d.description = t.getDescription();
+        d.dueDate = t.getDueDate();
+        d.completed = t.isCompleted();
+        d.completedAt = t.getCompletedAt();
+        d.reminderEmail = t.getReminderEmail();
+        d.reminderMinutesBefore = t.getReminderMinutesBefore();
+        d.visits = t.getVisits();
+        return d;
+    }
 }
 
 
