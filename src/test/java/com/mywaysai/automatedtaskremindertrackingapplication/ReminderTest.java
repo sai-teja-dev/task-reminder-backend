@@ -45,7 +45,7 @@ class ReminderTest extends ApiTest {
     void aReminderInTheFutureIsSentAtItsTime() throws Exception {
         String due = java.time.LocalDateTime.now().plusMinutes(30).plusSeconds(2).toString();
         long id = addTask(null, "Soon", due);
-        expectReminders(0);
+        verify(emails, after(700).never()).sendSimpleMail(any(), any(), any()); // nothing is sent on creation
         awaitSent(id);
         expectReminders(1);
     }

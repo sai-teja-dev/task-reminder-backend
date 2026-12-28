@@ -22,35 +22,19 @@ public class TaskService {
     private final TaskAccess access;
     private final UserRepository users;
     private final SchedulerService schedulerService;
-    private final EmailService emailService;
 
     public TaskService(TaskRepository repo, TaskAccess access, UserRepository users,
-                       SchedulerService schedulerService, EmailService emailService) {
+                       SchedulerService schedulerService) {
         this.repo = repo;
         this.access = access;
         this.users = users;
         this.schedulerService = schedulerService;
-        this.emailService = emailService;
     }
 
     public Task addTask(UUID userId, Task t) {
         if (userId != null) t.setUser(users.getReferenceById(userId));
         Task saved = repo.save(t);
-
-        // 1. Confirm by email
-        if (saved.getReminderEmail() != null && !saved.getReminderEmail().isBlank()) {
-            String subject = "Task Created: " + saved.getTitle();
-            String body = "Your task has been created.\n\n" +
-                    "Title: " + saved.getTitle() + "\n" +
-                    "Description: " + saved.getDescription() + "\n" +
-                    "Due Date: " + saved.getDueDate() + "\n" +
-                    "Reminder Before: " + saved.getReminderMinutesBefore() + " mins";
-            emailService.sendSimpleMail(saved.getReminderEmail(), subject, body);
-        }
-
-        // 2. Schedule the reminder
         schedulerService.scheduleReminderForTask(saved);
-
         return saved;
     }
 
